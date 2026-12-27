@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyluzuj_Sie | CraftBlock Unban</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #07140c;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+header {
+    position: relative;
+    z-index: 5;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #07140ce8;
+    border-bottom: 1px solid #285b37;
+}
+
+.logo {
+    color: #70ef8c;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #70ef8c;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+    linear-gradient(#07140caa,#07140cf2),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.tag {
+    padding: 10px 20px;
+    border: 1px solid #70ef8c;
+    border-radius: 30px;
+    color: #70ef8c;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(42px,8vw,85px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px #36bd5b;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #c5d8ca;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 30px;
+    border-radius: 8px;
+    background: #36bd5b;
+    color: #06140a;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #36bd5b88;
+}
+
+section {
+    position: relative;
+    z-index: 4;
+    padding: 85px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #70ef8c;
+    font-size: clamp(27px,5vw,38px);
+    margin-bottom: 25px;
+}
+
+.description {
+    max-width: 750px;
+    margin: auto;
+    color: #c0d0c4;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.info-card {
+    background: #10251a;
+    border: 1px solid #285b37;
+    border-radius: 12px;
+    padding: 25px;
+    min-width: 180px;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px #36bd5b44;
+}
+
+.info-card span {
+    display: block;
+    color: #70ef8c;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.timer-card {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 35px;
+    border-radius: 15px;
+    background: #10251a;
+    border: 1px solid #36bd5b;
+}
+
+.timer {
+    color: #70ef8c;
+    font-size: clamp(23px,5vw,38px);
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.progress-bg {
+    width: 100%;
+    height: 14px;
+    border-radius: 20px;
+    background: #263d2d;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#218b40,#70ef8c);
+    transition: width .5s;
+}
+
+.card {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #10251a;
+    border: 1px solid #285b37;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 2;
+    color: #c0d0c4;
+}
+
+.card strong {
+    color: #70ef8c;
+}
+
+footer {
+    position: relative;
+    z-index: 4;
+    background: #030b06;
+    padding: 35px;
+    text-align: center;
+    color: #809586;
+    border-top: 1px solid #285b37;
+}
+
+footer strong {
+    color: #70ef8c;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .card {
+        padding: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <div class="logo">🌿 CRAFTBLOCK.PL</div>
+    <nav>
+        <a href="#historia">Historia</a>
+        <a href="#licznik">Licznik</a>
+        <a href="#prosba">Prośba</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="tag">MOJA PROŚBA O DRUGĄ SZANSĘ</div>
+
+    <h1>Wyluzuj_Sie</h1>
+
+    <p>
+        Czasami człowiek popełnia błędy.
+        Ja chciałbym naprawić swój i jeszcze
+        kiedyś wrócić na mój ulubiony serwer.
+    </p>
+
+    <a href="#historia" class="button">
+        POZNAJ MOJĄ HISTORIĘ ↓
+    </a>
+</div>
+
+<section id="historia">
+    <h2>Moja historia</h2>
+
+    <p class="description">
+        Jestem graczem Wyluzuj_Sie.
+        Na trybie Survival CraftBlock.pl otrzymałem
+        bana na 179 dni za używanie cheatów.
+
+        <br><br>
+
+        Wiem, że złamałem zasady i nie zamierzam
+        szukać wymówek. Żałuję swojej decyzji
+        i chciałbym poprosić o możliwość
+        otrzymania drugiej szansy.
+    </p>
+
+    <div class="info">
+        <div class="info-card">
+            <span>GRACZ</span>
+            Wyluzuj_Sie
+        </div>
+
+        <div class="info-card">
+            <span>TRYB</span>
+            Survival
+        </div>
+
+        <div class="info-card">
+            <span>KARA</span>
+            179 dni
+        </div>
+    </div>
+</section>
+
+<section id="licznik">
+    <h2>Moje oczekiwanie na powrót</h2>
+
+    <p class="description">
+        Od dnia otrzymania kary do dziś.
+    </p>
+
+    <div class="timer-card">
+        <p>Minęło od bana:</p>
+
+        <div class="timer" id="elapsed">
+            Ładowanie...
+        </div>
+
+        <p>Pozostało do końca kary:</p>
+
+        <div class="timer" id="remaining">
+            Ładowanie...
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <p id="progressText" style="margin-top:15px;color:#c0d0c4">
+            Obliczanie...
+        </p>
+    </div>
+</section>
+
+<section id="prosba">
+    <h2>Moja prośba do administracji</h2>
+
+    <div class="card">
+        Cześć Administracjo CraftBlock.pl!
+
+        <br><br>
+
+        Piszę do Was, ponieważ bardzo zależy mi
+        na powrocie na Wasz serwer, szczególnie
+        na tryb Survival.
+
+        <br><br>
+
+        Wiem, że popełniłem błąd, używając cheatów.
+        Nie zamierzam udawać, że nic się nie stało
+        ani szukać wymówek.
+
+        <br><br>
+
+        Chciałbym poprosić o ponowne rozpatrzenie
+        mojej kary i rozważenie skrócenia bana.
+
+        <br><br>
+
+        Nie oczekuję specjalnego traktowania.
+        Chciałbym po prostu dostać jeszcze jedną
+        szansę i udowodnić, że potrafię grać uczciwie.
+
+        <br><br>
+
+        Dziękuję za poświęcony czas i przeczytanie
+        mojej wiadomości.
+
+        <br><br>
+
+        <strong>
+            Z poważaniem,<br>
+            Wyluzuj_Sie 💚
+        </strong>
+    </div>
+</section>
+
+<footer>
+    Projekt stworzony przez <strong>Wyluzuj_Sie</strong>
+    <br><br>
+    CraftBlock.pl • Survival 💚
+</footer>
+
+<script>
+const banDate = new Date("2026-11-13T00:00:00");
+const banLength = 179;
+const endDate = new Date(
+    banDate.getTime() + banLength * 86400000
+);
+
+function formatTime(seconds) {
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor(seconds % 86400 / 3600);
+    const minutes = Math.floor(seconds % 3600 / 60);
+    const secs = seconds % 60;
+
+    return `${days} dni ${hours} godz. ${minutes} min. ${secs} sek.`;
+}
+
+function updateTimer() {
+    const now = new Date();
+
+    if (now < banDate) {
+        document.getElementById("elapsed").textContent = "Jeszcze nie rozpoczęto";
+        document.getElementById("remaining").textContent = "—";
+        return;
+    }
+
+    const elapsed = Math.floor((now - banDate) / 1000);
+    const remaining = Math.max(0, Math.floor((endDate - now) / 1000));
+
+    document.getElementById("elapsed").textContent =
+        formatTime(elapsed);
+
+    document.getElementById("remaining").textContent =
+        remaining > 0 ? formatTime(remaining) : "Kara zakończona";
+
+    const percentage = Math.min(100, elapsed / (banLength * 86400) * 100);
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        percentage.toFixed(1) + "% okresu kary minęło";
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// Animowane zielone cząsteczki
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 55; i++) {
+    particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 3 + 1,
+        speed: Math.random() * 0.6 + 0.2
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = window.innerHeight;
+            p.x = Math.random() * window.innerWidth;
+        }
+
+        ctx.fillStyle = "rgba(90,255,130,0.65)";
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+</script>
+
+</body>
+</html>
